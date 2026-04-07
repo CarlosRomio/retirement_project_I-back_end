@@ -1,6 +1,7 @@
 namespace TravelApp.Domain.Entities;
 public class User
 {
+    public string ExternalId { get; set; } = null!;
     public Guid Id { get; set; }
     public string Name { get; set; } = null!;
     public string Email { get; set; } = null!;

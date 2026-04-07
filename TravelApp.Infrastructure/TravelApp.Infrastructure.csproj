@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TravelApp.Domain\TravelApp.Domain.csproj" />
+    <ProjectReference Include="..\TravelApp.Application\TravelApp.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>
