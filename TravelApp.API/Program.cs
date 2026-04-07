@@ -1,4 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using TravelApp.Infrastructure.Data;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql("Host=localhost;Database=travelapp;Username=postgres;Password=postgres"));
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
