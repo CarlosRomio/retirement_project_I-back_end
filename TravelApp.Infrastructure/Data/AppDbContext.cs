@@ -12,7 +12,7 @@ public class AppDbContext : DbContext {
     public DbSet<User> Users => Set<User>();
     public DbSet<Trip> Trips => Set<Trip>();
     public DbSet<TripMember> TripMembers => Set<TripMember>();
-    public DbSet<Task> Tasks => Set<Task>();
+    public DbSet<TripTask> TripTasks => Set<TripTask>();
     public DbSet<TaskAssignment> TaskAssignments => Set<TaskAssignment>();
     public DbSet<PointTransaction> PointTransactions => Set<PointTransaction>();
 

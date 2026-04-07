@@ -1,5 +1,5 @@
 namespace TravelApp.Domain.Entities;
-public class Task {
+public class TripTask {
     public Guid Id { get; set; }
     public Guid TripId { get; set; }
     public string Title { get; set; } = null!;
