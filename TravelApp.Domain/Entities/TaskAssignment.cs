@@ -7,6 +7,6 @@ public class TaskAssignment {
     public DateTime? CompletedAt { get; set; }
 
     // Navegação
-    public Task Task { get; set; } = null!;
+    public TripTask TripTask { get; set; } = null!;
     public User User { get; set; } = null!;
 }

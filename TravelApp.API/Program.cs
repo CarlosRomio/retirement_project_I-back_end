@@ -1,12 +1,38 @@
+using Microsoft.EntityFrameworkCore;
+using TravelApp.Infrastructure.Data;
+using TravelApp.Application.Common.Interfaces;
+using TravelApp.Application.Services;
+using TravelApp.API.Common;
+using TravelApp.Infrastructure.Repositories;
+using TravelApp.Application.DTOs.Trips;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new Exception("Connection string 'DefaultConnection' not found.");
+
+// Database
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
+
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+builder.Services.AddScoped<EnsureUserExistsService>();
+
+// Current User (mock for now)
+builder.Services.AddScoped<ICurrentUser, FakeCurrentUser>();
+
+builder.Services.AddScoped<ITripRepository, TripRepository>();
+
+builder.Services.AddScoped<ITripMemberRepository, TripMemberRepository>();
+
+builder.Services.AddScoped<CreateTripService>();
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -14,28 +40,17 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
+app.MapPost("/trips", async (
+    CreateTripService service,
+    CreateTripRequest request) =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    var trip = await service.Execute(request.Name);
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    var response = TripMapper.ToResponse(trip);
+
+    return Results.Created($"/trips/{trip.Id}", response);
+});
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+public record CreateTripRequest(string Name);

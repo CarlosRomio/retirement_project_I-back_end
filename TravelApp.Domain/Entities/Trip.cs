@@ -8,6 +8,6 @@ public class Trip {
     // Navegação
     public User CreatedByUser { get; set; } = null!;
     public ICollection<TripMember> Members { get; set; } = new List<TripMember>();
-    public ICollection<Task> Tasks { get; set; } = new List<Task>();
+    public ICollection<TripTask> TripTasks { get; set; } = new List<TripTask>();
     public ICollection<PointTransaction> PointTransactions { get; set; } = new List<PointTransaction>();
 };
